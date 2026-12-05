@@ -2,38 +2,21 @@ import Link from "next/link";
 import { DecorativeImage } from "@/components/ui/DecorativeImage";
 import { OpalSep } from "@/components/ui/OpalSep";
 import { Reveal } from "@/components/ui/Reveal";
-import type { Event, HomePage } from "@/lib/cms-types";
+import type { CalEvent } from "@/lib/cal-booking-events";
+import type { HomePage } from "@/lib/cms-types";
+import {
+  eventDay,
+  eventDayFormat as dayFormat,
+  eventEnquireHref as enquireHref,
+  eventMonthFormat as monthFormat,
+  eventPriceLabel,
+  eventTimes,
+} from "@/lib/events";
 
 type UpcomingEventsProps = {
   content: HomePage["eventsSection"];
-  events: Event[];
+  events: CalEvent[];
 };
-
-const ukDate = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", ...options });
-const dayFormat = ukDate({ day: "numeric" });
-const monthFormat = ukDate({ month: "short" });
-const longFormat = ukDate({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
-const typeLabels: Record<Event["type"], string> = {
-  workshop: "Workshop",
-  "live-session": "Live session",
-  "pamper-event": "Pamper event",
-  readings: "Readings",
-  other: "Event",
-};
-
-/** Contact page link that carries the event's details into the enquiry form. */
-function enquireHref(event: Event) {
-  const query = new URLSearchParams({
-    event: event.title,
-    type: event.type,
-    when: longFormat.format(new Date(event.date)),
-  });
-  if (event.time) query.set("time", event.time);
-  if (event.location) query.set("location", event.location);
-  return `/contact?${query.toString()}#contact-form`;
-}
 
 export function UpcomingEvents({ content, events }: UpcomingEventsProps) {
   if (!events.length) return null;
@@ -74,12 +57,12 @@ export function UpcomingEvents({ content, events }: UpcomingEventsProps) {
           <span className={"vine-frame"} aria-hidden="true" />
           <ul className={"relative z-[1] divide-y divide-pastel-lilac/20"}>
             {events.map((event) => {
-              const date = new Date(event.date);
-              const details = [event.time, event.location].filter(Boolean).join(" · ");
+              const date = new Date(event.startTime);
+              const details = [eventTimes(event), event.location].filter(Boolean).join(" · ");
               return (
-                <li key={event.id} className={"flex gap-[clamp(1rem,2.5vw,1.5rem)] py-[clamp(1.4rem,3vw,1.9rem)] max-sm:flex-col"}>
+                <li key={event.slug} className={"flex gap-[clamp(1rem,2.5vw,1.5rem)] py-[clamp(1.4rem,3vw,1.9rem)] max-sm:flex-col"}>
                   <time
-                    dateTime={event.date.slice(0, 10)}
+                    dateTime={event.startTime}
                     className={
                       "flex h-[4.75rem] w-[4.75rem] shrink-0 flex-col items-center justify-center rounded-[16px] bg-[linear-gradient(150deg,#b3a2fe_0%,#a894fc_55%,#9fd8cf_140%)] text-white shadow-[0_12px_28px_rgba(179,162,254,.34)]"
                     }
@@ -88,22 +71,35 @@ export function UpcomingEvents({ content, events }: UpcomingEventsProps) {
                     <span className={"mt-[.3rem] text-[.7rem] font-bold uppercase tracking-[.14em]"}>{monthFormat.format(date)}</span>
                   </time>
                   <div className={"flex min-w-0 flex-1 flex-col"}>
-                    <span className={"type-label mb-[.3rem] text-pastel-lilac!"}>{typeLabels[event.type]}</span>
+                    <span className={"type-label mb-[.3rem] text-pastel-lilac!"}>{eventPriceLabel(event)}</span>
                     <h3 className={"type-title mb-[.35rem]"}>{event.title}</h3>
                     <p className={"type-label mb-[.75rem] text-blue!"}>
-                      {longFormat.format(date)}
+                      {eventDay(event)}
                       {details ? <span className={"block normal-case tracking-normal opacity-80"}>{details}</span> : null}
                     </p>
                     <p className={"type-body mb-[1.15rem] whitespace-pre-line"}>{event.description}</p>
-                    <Link
-                      href={enquireHref(event)}
-                      aria-label={`${content.buttonLabel}: ${event.title}`}
-                      className={
-                        "inline-flex items-center justify-center self-start rounded-[4px] border-2 border-pastel-lilac bg-pastel-lilac px-7 py-[.85rem] text-[.72rem] font-bold uppercase tracking-[.1em] text-white shadow-[0_8px_24px_rgba(179,162,254,.28)] transition-[transform,box-shadow,background,border-color] duration-200 ease-opal hover:-translate-y-0.5 hover:border-[#a894fc] hover:bg-[#a894fc] motion-reduce:hover:translate-y-0"
-                      }
-                    >
-                      {content.buttonLabel}
-                    </Link>
+                    <div className={"flex flex-wrap gap-3"}>
+                      <a
+                        href={event.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Book your place: ${event.title}`}
+                        className={
+                          "inline-flex items-center justify-center self-start rounded-[4px] border-2 border-pastel-lilac bg-pastel-lilac px-7 py-[.85rem] text-[.72rem] font-bold uppercase tracking-[.1em] text-white shadow-[0_8px_24px_rgba(179,162,254,.28)] transition-[transform,box-shadow,background,border-color] duration-200 ease-opal hover:-translate-y-0.5 hover:border-[#a894fc] hover:bg-[#a894fc] motion-reduce:hover:translate-y-0"
+                        }
+                      >
+                        Book your place
+                      </a>
+                      <Link
+                        href={enquireHref(event)}
+                        aria-label={`${content.buttonLabel}: ${event.title}`}
+                        className={
+                          "inline-flex items-center justify-center self-start rounded-[4px] border-2 border-pastel-lilac bg-white px-7 py-[.85rem] text-[.72rem] font-bold uppercase tracking-[.1em] text-[#7d68e8] transition-[transform,box-shadow,background,border-color,color] duration-200 ease-opal hover:-translate-y-0.5 hover:border-[#a894fc] hover:bg-[#a894fc] hover:text-white motion-reduce:hover:translate-y-0"
+                        }
+                      >
+                        {content.buttonLabel}
+                      </Link>
+                    </div>
                   </div>
                 </li>
               );

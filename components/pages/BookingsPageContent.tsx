@@ -1,8 +1,16 @@
-import { BookingsStudioSection } from "@/components/pages/BookingsStudioSection";
-import { ClosingInvitationCta } from "@/components/pages/ClosingInvitationCta";
 import { PageHero } from "@/components/hero/PageHero";
+import { BookingsEvents } from "@/components/pages/bookings/BookingsEvents";
+import { BookingsSessions } from "@/components/pages/bookings/BookingsSessions";
+import type { CalBookingEvent, CalEvent } from "@/lib/cal-booking-events";
+import type { ServiceSlug } from "@/lib/cms-types";
 
-export function BookingsPageContent() {
+export type BookingsPageContentProps = {
+  sessions: CalBookingEvent[];
+  events: CalEvent[];
+  serviceOrder: ServiceSlug[];
+};
+
+export function BookingsPageContent({ sessions, events, serviceOrder }: BookingsPageContentProps) {
   return (
     <div className={"inner-page"}>
       <PageHero
@@ -20,9 +28,8 @@ export function BookingsPageContent() {
       />
 
       <div id="page-content">
-        <BookingsStudioSection />
-
-        <ClosingInvitationCta />
+        <BookingsEvents events={events} />
+        <BookingsSessions sessions={sessions} serviceOrder={serviceOrder} />
       </div>
     </div>
   );

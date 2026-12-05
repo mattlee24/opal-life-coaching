@@ -22,6 +22,7 @@ import * as migration_20261114_120000_add_events from './20261114_120000_add_eve
 import * as migration_20261118_120000_about_story_sections from './20261118_120000_about_story_sections';
 import * as migration_20261119_120000_drop_old_about_fields from './20261119_120000_drop_old_about_fields';
 import * as migration_20261127_120000_event_type from './20261127_120000_event_type';
+import * as migration_20261205_120000_home_events_teaser from './20261205_120000_home_events_teaser';
 
 export const migrations = [
   {
@@ -138,5 +139,10 @@ export const migrations = [
     up: migration_20261127_120000_event_type.up,
     down: migration_20261127_120000_event_type.down,
     name: '20261127_120000_event_type',
+  },
+  {
+    up: migration_20261205_120000_home_events_teaser.up,
+    down: migration_20261205_120000_home_events_teaser.down,
+    name: '20261205_120000_home_events_teaser',
   },
 ];
