@@ -3,7 +3,7 @@
  * getStaticProps only.
  *
  * Sessions = Cal.com "Links" (event types), read from the public API (no key needed):
- * - Title "Tarot — In person (60 min)": the first word picks the group (Life Coaching,
+ * - Title "Tarot - In person (60 min)": the first word picks the group (Life Coaching,
  *   Tarot, Reiki, Combined). The "(60 min)" part is tidied off on the card.
  * - A "Price: £55" line in the description is the full price shown on the card. If Cal.com
  *   charges less than that, the card shows the charge as a deposit.

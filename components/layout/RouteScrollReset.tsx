@@ -28,12 +28,12 @@ export function RouteScrollReset() {
   useEffect(() => {
     const handleRouteChange = () => scrollToTopInstant();
 
-    router.events.on("routeChangeStart", handleRouteChange);
+    // Only reset once the new page has rendered; doing it on start scrolls the
+    // *old* page to its hero while the next page is still loading.
     router.events.on("routeChangeComplete", handleRouteChange);
 
     return () => {
-      router.events.off("routeChangeStart", handleRouteChange);
-      router.events.off("routeChangeComplete", handleRouteChange);
+        router.events.off("routeChangeComplete", handleRouteChange);
     };
   }, [router.events]);
 

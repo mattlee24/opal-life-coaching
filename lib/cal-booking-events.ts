@@ -99,7 +99,7 @@ export function formatGbp(amount: number) {
 /** "Tarot — Phone/Zoom (60 min)" → "Phone/Zoom": the service heading already names the service. */
 export function sessionFormat(session: Pick<CalBookingEvent, "title">) {
   return session.title
-    .replace(/^[^—–:]+?\s*[—–:]\s+/, "")
+    .replace(/^.+?(?:\s*[—–:]|\s+-)\s+/, "")
     .replace(/\s*\(\d+\s*min\)\s*$/i, "")
     .trim();
 }
