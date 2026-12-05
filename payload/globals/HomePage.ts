@@ -46,11 +46,20 @@ export const HomePage: GlobalConfig = {
           label: "Events",
           name: "eventsSection",
           description:
-            "The “Upcoming events” section just below the hero. The events themselves are added under Events; the section is hidden when none are coming up.",
+            "The “Upcoming events” section below Meet Cara, plus the small events box under the service cards. The events themselves are set up in Cal.com (see the Bookings page); the list is hidden when none are coming up.",
           fields: [
             ...headingFields({ scriptRequired: true }),
             { name: "lead", type: "textarea" },
-            { name: "buttonLabel", label: "Button label", type: "text", required: true, admin: { description: "e.g. “Enquire now”. Opens the contact form with the event filled in." } },
+            { name: "buttonLabel", label: "Enquire button label", type: "text", required: true, admin: { description: "e.g. “Enquire now”. Opens the contact form with the event filled in. Each event also gets a Book button." } },
+            {
+              name: "teaserText",
+              label: "Events box text",
+              type: "textarea",
+              admin: {
+                description:
+                  "The small box under the service cards, with Get in touch and Book now buttons. Write “workshops & events” anywhere to have it highlighted. Leave empty to hide the box.",
+              },
+            },
           ],
         },
         {

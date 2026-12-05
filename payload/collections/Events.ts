@@ -6,6 +6,9 @@ export const Events: CollectionConfig = {
   labels: { singular: "Event", plural: "Events" },
   defaultSort: "date",
   admin: {
+    // Events now come from Cal.com (lib/cal.ts). Kept, hidden, so the old entries stay
+    // in the database until it is clear they are no longer wanted.
+    hidden: true,
     useAsTitle: "title",
     defaultColumns: ["title", "type", "date", "location"],
     group: false /* shown via the custom sidebar (payload/admin/navItems.ts) */,

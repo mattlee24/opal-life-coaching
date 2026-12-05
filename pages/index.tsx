@@ -9,16 +9,17 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { Values } from "@/components/sections/Values";
 import { SeoHead } from "@/components/layout/SeoHead";
-import { getHomePageProps, REVALIDATE_SECONDS, type HomePageProps } from "@/lib/cms";
+import { CAL_REVALIDATE_SECONDS } from "@/lib/cal";
+import { getHomePageProps, type HomePageProps } from "@/lib/cms";
 
 export default function HomePage({ home, contact, faqs, events }: HomePageProps) {
   return (
     <>
       <SeoHead title={home.seo.title} description={home.seo.description} path="/" />
       <Hero content={home.hero} />
-      <UpcomingEvents content={home.eventsSection} events={events} />
-      <Services content={home.servicesSection} />
+      <Services content={home.servicesSection} eventsTeaser={home.eventsSection.teaserText} />
       <MeetCara content={home.meetCara} />
+      <UpcomingEvents content={home.eventsSection} events={events} />
       <SocialFollow content={home.socialSection} />
       <Testimonials content={home.testimonialsSection} />
       <Contact content={contact} />
@@ -29,5 +30,5 @@ export default function HomePage({ home, contact, faqs, events }: HomePageProps)
 
 export const getStaticProps: GetStaticProps<HomePageProps> = async () => ({
   props: await getHomePageProps(),
-  revalidate: REVALIDATE_SECONDS,
+  revalidate: CAL_REVALIDATE_SECONDS,
 });

@@ -1,10 +1,10 @@
 import type { GetStaticProps } from "next";
 import { BookingsPageContent } from "@/components/pages/BookingsPageContent";
 import { SeoHead } from "@/components/layout/SeoHead";
-import { getLayoutData, REVALIDATE_SECONDS } from "@/lib/cms";
-import type { LayoutData } from "@/lib/cms-types";
+import { CAL_REVALIDATE_SECONDS } from "@/lib/cal";
+import { getBookingsPageProps, type BookingsPageProps } from "@/lib/cms";
 
-export default function BookingsPage() {
+export default function BookingsPage({ layout, sessions, events }: BookingsPageProps) {
   return (
     <>
       <SeoHead
@@ -12,13 +12,17 @@ export default function BookingsPage() {
         description="Book life coaching, tarot or Reiki sessions with Cara in West Sussex or online."
         path="/bookings"
       />
-      <BookingsPageContent />
+      <BookingsPageContent
+        sessions={sessions}
+        events={events}
+        serviceOrder={layout.services.map((service) => service.slug)}
+      />
     </>
   );
 }
 
-// Bookings page content is not in Payload yet — only the shared header/footer data is loaded.
-export const getStaticProps: GetStaticProps<{ layout: LayoutData }> = async () => ({
-  props: { layout: await getLayoutData() },
-  revalidate: REVALIDATE_SECONDS,
+// Session cards and events come from Cal.com (lib/cal.ts); the page copy is still in code.
+export const getStaticProps: GetStaticProps<BookingsPageProps> = async () => ({
+  props: await getBookingsPageProps(),
+  revalidate: CAL_REVALIDATE_SECONDS,
 });

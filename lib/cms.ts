@@ -8,7 +8,6 @@ import type {
   AboutPage,
   ClosingCta,
   ContactPage,
-  Event,
   Faq,
   HomePage,
   LayoutData,
@@ -17,6 +16,8 @@ import type {
   ServiceSlug,
 } from "@/lib/cms-types";
 import { toSummary } from "@/lib/cms-types";
+import type { CalBookingEvent, CalEvent } from "@/lib/cal-booking-events";
+import { getCalBookingData } from "@/lib/cal";
 
 /** Fallback regeneration interval; edits in the admin revalidate pages immediately. */
 export const REVALIDATE_SECONDS = 3600;
@@ -52,41 +53,8 @@ export type HomePageProps = {
   home: HomePage;
   contact: ContactPage;
   faqs: Faq[];
-  events: Event[];
+  events: CalEvent[];
 };
-
-/**
- * Events from today onwards, soonest first. An event stays listed for its whole day
- * (dates are stored at midnight). Pages regenerate at least hourly, so past events
- * drop off without anyone having to delete them.
- */
-async function findUpcomingEvents(): Promise<Event[]> {
-  const client = await payload();
-  const startOfToday = new Date();
-  startOfToday.setUTCHours(0, 0, 0, 0);
-  // A day's grace covers dates saved at local midnight (e.g. 23:00 UTC the day before).
-  startOfToday.setUTCDate(startOfToday.getUTCDate() - 1);
-  try {
-    const result = await client.find({
-      collection: "events",
-      where: { date: { greater_than_equal: startOfToday.toISOString() } },
-      sort: "date",
-      limit: 12,
-      depth: 0,
-    });
-    const today = new Date().toISOString().slice(0, 10);
-    return result.docs.filter((event) => londonDay(event.date) >= today);
-  } catch (error) {
-    // Never let events take the home page down (e.g. before the migration has run).
-    client.logger.warn(`Could not load events: ${(error as Error).message}`);
-    return [];
-  }
-}
-
-/** The calendar day (YYYY-MM-DD) a stored date falls on in the UK. */
-function londonDay(iso: string) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date(iso));
-}
 
 export async function getHomePageProps(): Promise<HomePageProps> {
   const client = await payload();
@@ -95,9 +63,27 @@ export async function getHomePageProps(): Promise<HomePageProps> {
     client.findGlobal({ slug: "home-page", depth: 1 }),
     client.findGlobal({ slug: "contact-page", depth: 0 }),
     client.find({ collection: "faqs", sort: "_order", limit: 50, depth: 0 }),
-    findUpcomingEvents(),
+    getCalBookingData()
+      .then((data) => data.events)
+      .catch((error: Error) => {
+        // Never let Cal.com take the home page down; the events list just hides.
+        client.logger.warn(`Could not load events from Cal.com: ${error.message}`);
+        return [];
+      }),
   ]);
   return serialize({ layout, home, contact, faqs: faqs.docs, events });
+}
+
+export type BookingsPageProps = {
+  layout: LayoutData;
+  sessions: CalBookingEvent[];
+  events: CalEvent[];
+};
+
+/** Sessions and events come from Cal.com; only the header/footer come from Payload. */
+export async function getBookingsPageProps(): Promise<BookingsPageProps> {
+  const [layout, { sessions, events }] = await Promise.all([getLayoutData(), getCalBookingData()]);
+  return serialize({ layout, sessions, events });
 }
 
 export type AboutPageProps = {

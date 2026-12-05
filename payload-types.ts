@@ -704,9 +704,13 @@ export interface HomePage {
     script: string;
     lead?: string | null;
     /**
-     * e.g. “Enquire now”. Opens the contact form with the event filled in.
+     * e.g. “Enquire now”. Opens the contact form with the event filled in. Each event also gets a Book button.
      */
     buttonLabel: string;
+    /**
+     * The small box under the service cards, with Get in touch and Book now buttons. Write “workshops & events” anywhere to have it highlighted. Leave empty to hide the box.
+     */
+    teaserText?: string | null;
   };
   servicesSection: {
     title: string;
@@ -1213,6 +1217,7 @@ export interface HomePageSelect<T extends boolean = true> {
         script?: T;
         lead?: T;
         buttonLabel?: T;
+        teaserText?: T;
       };
   servicesSection?:
     | T
