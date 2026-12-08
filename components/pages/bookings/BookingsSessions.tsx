@@ -238,15 +238,14 @@ export function BookingsSessions({ sessions, serviceOrder }: BookingsSessionsPro
           </div>
           <aside className="bk-policy" aria-labelledby="bookings-policy-title">
             <p className="bk-policy__title" id="bookings-policy-title">
-              Payment &amp; cancellations
+              Payment
             </p>
             <ul className="bk-policy__list">
-              <li>Sessions are paid in full when you book.</li>
               <li>
-                Cancel at least <strong>7 days</strong> before for a <strong>full refund</strong>.
+                <strong>In-person sessions:</strong> 50% upfront when you book, 50% on arrival.
               </li>
               <li>
-                Cancel within 7 days for a <strong>50% refund</strong>.
+                <strong>All other sessions:</strong> paid in full when you book.
               </li>
             </ul>
           </aside>

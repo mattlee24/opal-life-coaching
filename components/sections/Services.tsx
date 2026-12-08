@@ -64,7 +64,6 @@ export function Services({ content, eventsTeaser }: ServicesProps) {
                       <SiteImage src={service.icon.url} alt="" width={64} height={64} sizes="64px" />
                     ) : null}
                   </span>
-                  {service.tag ? <span className="hs-card__tag">{service.tag}</span> : null}
                 </div>
                 <h3 className="hs-card__title">
                   <Link href={serviceHref(service.slug)} className="hs-card__link">

@@ -6,20 +6,18 @@ import { MeetCara } from "@/components/sections/MeetCara";
 import { Services } from "@/components/sections/Services";
 import { SocialFollow } from "@/components/sections/SocialFollow";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { Values } from "@/components/sections/Values";
 import { SeoHead } from "@/components/layout/SeoHead";
 import { CAL_REVALIDATE_SECONDS } from "@/lib/cal";
 import { getHomePageProps, type HomePageProps } from "@/lib/cms";
 
-export default function HomePage({ home, contact, faqs, events }: HomePageProps) {
+export default function HomePage({ home, contact, faqs }: HomePageProps) {
   return (
     <>
       <SeoHead title={home.seo.title} description={home.seo.description} path="/" />
       <Hero content={home.hero} />
       <Services content={home.servicesSection} eventsTeaser={home.eventsSection.teaserText} />
       <MeetCara content={home.meetCara} />
-      <UpcomingEvents content={home.eventsSection} events={events} />
       <SocialFollow content={home.socialSection} />
       <Testimonials content={home.testimonialsSection} />
       <Contact content={contact} />
