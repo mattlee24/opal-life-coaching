@@ -239,11 +239,3 @@ Use a separate Neon branch for local development so dev schema pushes never touc
 | **Vercel Blob** | Media storage for Payload uploads |
 | **Cal.com** | Live session booking (configured via `NEXT_PUBLIC_CAL_USERNAME`) |
 | **Vercel** | Hosting and deployment |
-
----
-
-## Contact
-
-**Opal Life Coaching** · With Cara  
-Chichester & Eastergate, West Sussex  
-[hello@opallifecoaching.com](mailto:hello@opallifecoaching.com)
