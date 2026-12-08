@@ -6,7 +6,6 @@ import { formatGbp, type CalEvent } from "@/lib/cal-booking-events";
 import { cn } from "@/lib/cn";
 import { eventDayFormat, eventEnquireHref, eventMonthFormat, eventTimes, eventWeekday } from "@/lib/events";
 import { DecorativeImage } from "@/components/ui/DecorativeImage";
-import { OpalSep } from "@/components/ui/OpalSep";
 
 function EventCard({ event }: { event: CalEvent }) {
   const date = new Date(event.startTime);
@@ -116,7 +115,6 @@ export function BookingsEvents({ events }: { events: CalEvent[] }) {
 
   return (
     <section id="bookings-events" className="bk-events" aria-labelledby="bookings-events-title">
-      <OpalSep wide center className="bk-events__sep" />
       <DecorativeImage src="/assets/sprig-fern.svg" width={48} height={96} className="bk-events__sprig" />
       <DecorativeImage src="/assets/nature-leaf-opal.svg" width={80} height={80} className="bk-events__leaf" />
 
